@@ -63,8 +63,8 @@ export default function AdminLogs() {
           <p className="text-[var(--text-muted)] text-sm">No records yet.</p>
         </div>
       ) : (
-        <div className="bg-[var(--surface)] border border-[var(--ring)] rounded-2xl overflow-hidden">
-          <table className="w-full text-sm">
+        <div className="bg-[var(--surface)] border border-[var(--ring)] rounded-2xl overflow-x-auto">
+          <table className="w-full text-sm min-w-[500px]">
             <thead>
               <tr className="border-b border-[var(--ring)] text-left text-[var(--text-muted)] text-xs uppercase tracking-wider">
                 <th className="px-5 py-3 font-medium">Staff</th>
