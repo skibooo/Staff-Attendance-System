@@ -2,7 +2,7 @@
 
 import { useState, useEffect } from "react";
 
-const API_URL = "http://staff-attendance-system-l9i8.onrender.com";
+const API_URL = "https://staff-attendance-system-l9i8.onrender.com";
 
 function formatTime(iso) {
   if (!iso) return "—";
