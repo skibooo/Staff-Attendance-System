@@ -30,6 +30,7 @@ function greeting(hour) {
 
 export default function Kiosk() {
   const [staff, setStaff] = useState([]);
+  const [loadingStaff, setLoadingStaff] = useState(true);
   const [now, setNow] = useState(new Date());
   const [selected, setSelected] = useState(null);
   const [pin, setPin] = useState("");
@@ -42,14 +43,20 @@ export default function Kiosk() {
     return () => clearInterval(t);
   }, []);
 
-  async function fetchStaff() {
+  async function fetchStaff(retries = 5) {
+    setLoadingStaff(true);
     try {
       const res = await fetch(`${API_URL}/staff`);
       const data = await res.json();
       const sorted = [...data].sort((a,b) => a.name.localeCompare(b.name));
       setStaff(sorted);
+      setLoadingStaff(false);
     } catch (err) {
-      console.error("Failed to load staff", err);
+      if (retries > 0) {
+        setTimeout(() => fetchStaff(retries - 1), 3000);
+      } else {
+       setLoadingStaff(false);
+      }
     }
   }
 
@@ -129,10 +136,16 @@ export default function Kiosk() {
         <p className="text-[var(--text-muted)] text-sm mb-8">Tap your name to clock in or out</p>
 
         {/* Vertical staff list */}
-        {staff.length === 0 ? (
+        {loadingStaff ? (
           <div className="text-center py-16 border border-dashed border-[var(--ring)] rounded-2xl w-full">
+            <p className="text-[var(--text-muted)] text-sm animate-pulse">
+              Connecting...
+            </p>
+          </div>
+        ) : staff.length === 0 ? (
+          <div className="text-center py-16 border-dashed border-[var(--ring)] rounded-2x1 w-full">
             <p className="text-[var(--text-muted)] text-sm">
-              No staff added yet. Add your team in Supabase to get started.
+              No staff found. Try reloading the page.
             </p>
           </div>
         ) : (
